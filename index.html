@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta untuk Pacarku</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffe6f2, #ffb3d9);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: pointer; /* Menunjukkan halaman bisa diklik untuk play musik jika autoplay diblokir */
+        }
+        .container {
+            max-width: 800px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 20px 0;
+            text-align: left;
+            padding: 0 20px;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            animation: float 6s infinite linear;
+        }
+        .heart:nth-child(odd) {
+            animation-delay: -3s;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .emoji {
+            font-size: 1.5em;
+        }
+        audio {
+            margin-bottom: 20px; /* Posisi di atas pesan */
+            border-radius: 10px;
+            background: #ffe6f2;
+            padding: 5px;
+        }
+        .play-prompt {
+            display: none; /* Awalnya sembunyi, muncul jika autoplay gagal */
+            color: #ff69b4;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts">
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+    </div>
+    <div class="container">
+        <h1>Surat Cinta untuk Pacarku <span class="emoji">🥰</span></h1>
+        <!-- Musik latar romantis dipindah ke atas -->
+        <audio id="romanticAudio" controls loop>
+            <source src="romantic-music.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+        <div class="message">
+            <p>Selamat pagi cintaku🥰</p>
+            <p>Sebelum kamu membaca kata-kata ini, aku ingin kamu tahu satu hal: kamu adalah orang yang paling berarti dalam hidupku, dan aku benci mengetahui bahwa aku membuat kamu terluka</p>
+            <p>Aku sadar aku membuatmu merasa jauh ketika aku tidak cerita soal masalahku semalam, dan itu membuat pagiku terasa hampa. Keputusan untuk menyembunyikan masalah adalah kebodohan terbesar yang kulakukan.</p>
+            <p>Bukan karena aku tidak percaya padamu, tapi justru karena aku terlalu mencintaimu. Aku ingin kamu hanya melihat sisi yang bahagia dan nyaman dari hubungan kita, sampai aku lupa kalau kamu bukan sekadar pacar, tapi rumah tempatku bercerita.</p>
+            <p>Aku selalu ingin menjadi sosok yang mampu menyediakan segalanya untukmu, Sayang.</p>
+            <p>Sayang, Kamu itu tempat hatiku pulang. Orang yang ingin aku peluk ketika dunia terasa berat.</p>
+            <p>Orang yang selalu aku pilih, bahkan saat aku sedang bingung dengan diriku sendiri.</p>
+            <p>Aku sayang kamu, dalam cara yang membuat aku ingin jadi lebih jujur, lebih hangat, lebih dekat sama kamu.</p>
+            <p>Maaf ya kalau aku sempat salah langkah.</p>
+            <p>Hari ini, aku cuma ingin kamu tahu…</p>
+            <p>aku butuh kamu, aku percaya kamu, dan aku ingin kita jalan bersamabukan sendiri-sendiri ❤️😘😍😍</p>
+        </div>
+        <div class="play-prompt" id="playPrompt">Klik di mana saja untuk memainkan musik romantis! 🎶</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('romanticAudio');
+        const playPrompt = document.getElementById('playPrompt');
+
+        // Coba autoplay saat halaman dimuat
+        window.onload = function() {
+            audio.play().then(() => {
+                console.log('Musik dimainkan otomatis!');
+            }).catch((error) => {
+                console.log('Autoplay diblokir. Tunggu interaksi pengguna.');
+                playPrompt.style.display = 'block'; // Tampilkan prompt untuk klik
+            });
+        };
+
+        // Jika autoplay gagal, mainkan musik saat pengguna klik di halaman
+        document.body.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                playPrompt.style.display = 'none'; // Sembunyikan prompt setelah play
+            }
+        });
+    </script>
+</body>
+</html>
